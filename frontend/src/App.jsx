@@ -231,6 +231,7 @@ export default function App() {
               <>
                 <a
                   href="#login"
+                  className="site-mobile-auth-link"
                   aria-current={page === 'login' ? 'page' : undefined}
                 >
                   Log in
@@ -238,7 +239,7 @@ export default function App() {
 
                 <a
                   href="#register"
-                  className="site-signup-link"
+                  className="site-signup-link site-mobile-auth-link"
                   aria-current={page === 'register' ? 'page' : undefined}
                 >
                   Sign Up

@@ -9,6 +9,8 @@
   .site-brand { flex: 1 1 auto; gap: 10px; }
   .site-header nav { display: flex; flex: 0 0 auto; width: auto; justify-content: flex-end; gap: 0; }
   .site-header nav > a { display: none; }
+  .site-header nav > a.site-mobile-auth-link { display: inline-flex; min-height: 36px; padding: 7px 8px; font-size: 11px; line-height: 18px; }
+  .site-header nav > a.site-signup-link.site-mobile-auth-link { padding-inline: 10px; }
   .site-header nav > .account-dropdown { margin-left: auto; }
   .account-dropdown-avatar { position: relative; overflow: hidden; color: transparent; font-size: 0; }
   .account-dropdown-avatar::after {
