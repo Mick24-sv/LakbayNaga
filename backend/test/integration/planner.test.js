@@ -15,7 +15,7 @@ test('BE-07: plans respect whole-group budgets and daily time across boundary se
   for (const budget of [0, 49, 50, 100, 1500]) {
     for (const hours of [1, 6, 12]) {
       for (const people of [1, 3, 20]) {
-        const plan = planItinerary({ budget, hours, people, days: 2 }, places);
+        const plan = planItinerary({ budget, hours, people, days: 2, transport: 'walk' }, places);
         assert.ok(plan.totals.total <= budget);
         assert.ok(plan.totals.remaining >= 0);
         assert.ok(plan.days.every(day => day.minutes <= hours * 60));
@@ -27,6 +27,22 @@ test('BE-07: plans respect whole-group budgets and daily time across boundary se
       }
     }
   }
+});
+
+test('BE-07: minimum budget covers allowances and one-stop transport by group size', () => {
+  assert.throws(() => planItinerary({ budget: 99.99, hours: 6, people: 2, transport: 'private' }, places),
+    /at least PHP 200\.00.*Admission costs are extra/);
+  const privateTrip = planItinerary({ budget: 200, hours: 6, people: 2, transport: 'private' }, places);
+  assert.equal(privateTrip.totals.transportAllowance, 200);
+
+  assert.throws(() => planItinerary({ budget: 299.99, hours: 6, people: 3, transport: 'public', foodPerPersonDay: 50 }, places),
+    /at least PHP 300\.00/);
+  const publicTrip = planItinerary({ budget: 300, hours: 6, people: 3, transport: 'public', foodPerPersonDay: 50 }, places);
+  assert.equal(publicTrip.totals.food, 150);
+  assert.equal(publicTrip.totals.transportAllowance, 150);
+
+  const walkingTrip = planItinerary({ budget: 0, hours: 6, transport: 'walk' }, places);
+  assert.equal(walkingTrip.totals.transportAllowance, 0);
 });
 
 test('BE-07: multiple days preserve unique stops, group allowances, and calendar dates', () => {
@@ -64,7 +80,7 @@ test('BE-07: invalid settings and allowances exceeding budget are rejected', () 
 });
 
 test('BE-07: empty or unaffordable catalogs produce valid empty plans', () => {
-  const empty = planItinerary({ budget: 0, hours: 1 }, places);
+  const empty = planItinerary({ budget: 0, hours: 1, transport: 'walk' }, places);
   assert.deepEqual(empty.stops, []);
   assert.equal(empty.totals.total, 0);
   const missing = planItinerary({ budget: 100, hours: 6 }, []);
@@ -123,6 +139,11 @@ test('BE-07: generation validates settings and ignores client-supplied costs and
     const invalid = await post('/itineraries/generate', { budget: -1, hours: 6 }, cookie);
     assert.equal(invalid.status, 400);
     assert.equal(typeof (await invalid.json()).error, 'string');
+    const belowTransportMinimum = await post('/itineraries/generate', {
+      budget: 49.99, hours: 6, people: 1, transport: 'public'
+    }, cookie);
+    assert.equal(belowTransportMinimum.status, 400);
+    assert.match((await belowTransportMinimum.json()).error, /at least PHP 50\.00/);
     const response = await post('/itineraries/generate', { budget: 1500, hours: 6,
       stops: [{ id: 'fake', cost: -1000 }], totals: { total: -1000 } }, cookie);
     assert.equal(response.status, 200);
