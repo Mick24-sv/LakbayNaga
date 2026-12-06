@@ -79,13 +79,18 @@ test('BE-07: invalid settings and allowances exceeding budget are rejected', () 
   }
 });
 
-test('BE-07: empty or unaffordable catalogs produce valid empty plans', () => {
-  const empty = planItinerary({ budget: 0, hours: 1, transport: 'walk' }, places);
+test('BE-07: free walking, empty catalogs, and unaffordable attractions produce valid plans', () => {
+  const freeWalk = planItinerary({ budget: 0, hours: 1, transport: 'walk' }, places);
+  assert.deepEqual(freeWalk.stops.map(place => place.id), ['plaza']);
+  assert.equal(freeWalk.totals.total, 0);
+
+  const empty = planItinerary({ budget: 0, hours: 1, transport: 'walk' }, []);
   assert.deepEqual(empty.stops, []);
   assert.equal(empty.totals.total, 0);
-  const missing = planItinerary({ budget: 100, hours: 6 }, []);
-  assert.deepEqual(missing.stops, []);
-  assert.equal(missing.totals.remaining, 100);
+
+  const unaffordable = planItinerary({ budget: 0, hours: 6, transport: 'walk' }, [places[1]]);
+  assert.deepEqual(unaffordable.stops, []);
+  assert.equal(unaffordable.totals.remaining, 0);
 });
 
 test('BE-07: money totals remain within budget for decimal entrance fees', () => {
