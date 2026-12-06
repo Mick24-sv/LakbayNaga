@@ -105,6 +105,9 @@ export default function PlannerPage({ onNeedLogin }) {
 
               <div className="planner-field">
                 <label htmlFor="planner-budget">Total group budget (₱)</label>
+                <p className="planner-hint planner-budget-hint" id="planner-budget-hint">
+                  This is for everyone and all trip days. Food, accommodation, admissions, and transport allowances count toward it.
+                </p>
                 <input
                   id="planner-budget"
                   type="number"
@@ -113,6 +116,7 @@ export default function PlannerPage({ onNeedLogin }) {
                   max={BUDGET_MAX}
                   step="0.01"
                   required
+                  aria-describedby="planner-budget-hint planner-budget-breakdown"
                   value={values.budget}
                   onChange={e => update('budget', e.target.value)}
                 />
@@ -126,6 +130,7 @@ export default function PlannerPage({ onNeedLogin }) {
                   value={Math.min(parseFloat(values.budget) || 0, BUDGET_SLIDER_MAX)}
                   onChange={e => update('budget', e.target.value)}
                 />
+                <BudgetBreakdown values={values} />
               </div>
 
               <div className="planner-field">
@@ -225,6 +230,9 @@ export default function PlannerPage({ onNeedLogin }) {
                       <option key={o.value} value={o.value}>{o.label}</option>
                     ))}
                   </select>
+                  <p className="planner-hint planner-transport-hint">
+                    The planner reserves an estimated PHP {values.transport === 'walk' ? '0' : values.transport === 'private' ? '100' : '50'} per traveler per stop for transport.
+                  </p>
                 </div>
               </div>
             </section>
@@ -262,8 +270,7 @@ export default function PlannerPage({ onNeedLogin }) {
               </div>
 
               <p className="planner-hint">
-                These are your own allowances, not quotes or bookings. Zero excludes
-                the category. Accommodation covers days minus one nights.
+                Food is multiplied by travelers and days. Accommodation is a group allowance for days minus one nights. These are estimates, not quotes or bookings; enter 0 to set either allowance to zero.
               </p>
             </section>
 
@@ -311,6 +318,22 @@ export default function PlannerPage({ onNeedLogin }) {
       onView={() => { setSaveSuccess(null); window.location.hash = 'trips'; }}
     />}
     </>
+  );
+}
+
+function BudgetBreakdown({ values }) {
+  const budget = Number(values.budget);
+  const people = Number(values.people) || 1;
+  const days = Number(values.days) || 1;
+  const food = Math.round((Number(values.foodPerPersonDay) || 0) * 100) * people * days / 100;
+  const lodging = Math.round((Number(values.lodgingPerNight) || 0) * 100) * Math.max(0, days - 1) / 100;
+  const remainder = Number.isFinite(budget) ? budget - food - lodging : 0;
+  return (
+    <p className="planner-hint planner-budget-breakdown" id="planner-budget-breakdown" aria-live="polite">
+      Food + accommodation allowances: {formatPHP(food + lodging)}. {remainder >= 0
+        ? `${formatPHP(remainder)} remains for admissions and transport.`
+        : `These allowances exceed your budget by ${formatPHP(Math.abs(remainder))}.`}
+    </p>
   );
 }
 
@@ -390,9 +413,12 @@ function ItineraryResults({ result, onRemoveStop, saveItinerary, tripName, setTr
       {/* Stop list */}
       {!hasStops ? (
         <div className="planner-empty">
-          <p>No attractions fit your budget and time settings.</p>
+          <p>No stops fit the current budget and daily time limit.</p>
           <p className="planner-empty-hint">
-            Try increasing your budget, hours, or selecting fewer interest categories.
+            Your remaining attraction budget is {formatPHP(Math.max(0, settings.budget - totals.food - totals.lodging))}. {settings.transport === 'walk'
+              ? 'Walking has no transport allowance in this planner.'
+              : `${settings.transport === 'public' ? 'Public transport' : 'Private vehicle'} reserves PHP ${settings.transport === 'public' ? 50 : 100} per traveler per stop.`}
+            {' '}Try increasing the group budget or hours, choosing walking, or clearing some interest filters.
           </p>
         </div>
       ) : currentDay.stops.length === 0 ? (
@@ -453,6 +479,9 @@ function ItineraryResults({ result, onRemoveStop, saveItinerary, tripName, setTr
       {notice && (
         <p className="planner-notice">{notice}</p>
       )}
+      <p className="planner-notice planner-time-note">
+        Suggested times start at 9:00 AM and use estimated visit and transfer durations; they do not confirm attraction opening hours. Check current routes, fares, and opening times before you go.
+      </p>
 
       {hasStops && (
         <form className="planner-save-form" onSubmit={saveItinerary}>
