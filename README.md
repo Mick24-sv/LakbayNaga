@@ -215,8 +215,10 @@ planning assumptions, not live fares or travel-time estimates.
 
 Only published, non-archived attractions with valid numeric fees and durations
 are eligible. Records come through the existing repository (MongoDB when configured).
-No attraction data is embedded in the service. Empty or unaffordable catalogs return
-an empty plan; food/lodging exceeding the budget produce HTTP 400. Client-supplied
+No attraction data is embedded in the service. The budget must cover the configured
+food and lodging allowances plus estimated transport for one stop (PHP 0/50/100 per
+traveler for walk/public/private); admission is extra. Budgets below this minimum
+produce HTTP 400. Empty or unaffordable catalogs return an empty plan. Client-supplied
 stops or totals are ignored. Generation does not save an itinerary.
 
 Implementation:
