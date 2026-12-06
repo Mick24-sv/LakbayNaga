@@ -96,11 +96,14 @@ export function planItinerary(input, attractions) {
   const foodCents = Math.round(foodPerPersonDay * 100) * people * days;
   const lodgingCents = Math.round(lodgingPerNight * 100) * (days - 1);
   const fixedCents = foodCents + lodgingCents;
-  if (fixedCents > budgetCents) {
-    throw new InputError('Food and accommodation allowances exceed the total group budget.');
-  }
   const transfer = { walk: 45, public: 30, private: 20 }[transport];
   const fare = { walk: 0, public: 50, private: 100 }[transport];
+  const minimumBudgetCents = fixedCents + fare * 100 * people;
+  if (budgetCents < minimumBudgetCents) {
+    throw new InputError(
+      `Budget must be at least PHP ${(minimumBudgetCents / 100).toFixed(2)} to cover your allowances and estimated transport for one stop. Admission costs are extra.`
+    );
+  }
   const factor = { relaxed: 1.25, balanced: 1, active: 0.85 }[pace];
   // Incomplete or invalid planning records cannot produce usable estimates.
   let pool = [...new Map(attractions.filter(place =>

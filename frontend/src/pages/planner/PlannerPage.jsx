@@ -82,6 +82,7 @@ export default function PlannerPage({ onNeedLogin }) {
   const days    = Math.max(1, parseInt(values.days)   || 1);
   const people  = Math.max(1, parseInt(values.people) || 1);
   const budget  = parseFloat(values.budget) || 0;
+  const minimumBudget = getMinimumBudget(values);
 
   return (
     <>
@@ -281,7 +282,7 @@ export default function PlannerPage({ onNeedLogin }) {
             <button
               type="submit"
               className="planner-generate-btn"
-              disabled={busy}
+              disabled={busy || budget < minimumBudget}
             >
               {busy ? 'Generating…' : '+ Generate Itinerary'}
             </button>
@@ -321,18 +322,34 @@ export default function PlannerPage({ onNeedLogin }) {
   );
 }
 
+function getMinimumBudget(values) {
+  const people = Math.max(1, parseInt(values.people, 10) || 1);
+  const days = Math.max(1, parseInt(values.days, 10) || 1);
+  const foodCents = Math.round(Math.max(0, Number(values.foodPerPersonDay) || 0) * 100) * people * days;
+  const lodgingCents = Math.round(Math.max(0, Number(values.lodgingPerNight) || 0) * 100) * (days - 1);
+  const farePerTravelerCents = values.transport === 'private' ? 10000 : values.transport === 'public' ? 5000 : 0;
+  return (foodCents + lodgingCents + farePerTravelerCents * people) / 100;
+}
+
 function BudgetBreakdown({ values }) {
   const budget = Number(values.budget);
   const people = Number(values.people) || 1;
   const days = Number(values.days) || 1;
   const food = Math.round((Number(values.foodPerPersonDay) || 0) * 100) * people * days / 100;
   const lodging = Math.round((Number(values.lodgingPerNight) || 0) * 100) * Math.max(0, days - 1) / 100;
-  const remainder = Number.isFinite(budget) ? budget - food - lodging : 0;
+  const transportPerTraveler = values.transport === 'private' ? 100 : values.transport === 'public' ? 50 : 0;
+  const fixedAllowances = food + lodging;
+  const suggestedFloor = fixedAllowances + transportPerTraveler * people;
+  const remainder = Number.isFinite(budget) ? budget - fixedAllowances : 0;
   return (
     <p className="planner-hint planner-budget-breakdown" id="planner-budget-breakdown" aria-live="polite">
-      Food + accommodation allowances: {formatPHP(food + lodging)}. {remainder >= 0
+      Food + accommodation allowances: {formatPHP(fixedAllowances)}. {remainder >= 0
         ? `${formatPHP(remainder)} remains for admissions and transport.`
         : `These allowances exceed your budget by ${formatPHP(Math.abs(remainder))}.`}
+      {' '}Minimum budget for one stop: {formatPHP(suggestedFloor)} before admission costs.
+      {Number.isFinite(budget) && budget < suggestedFloor && (
+        <> Increase the budget or choose a lower-cost transport option to generate a plan.</>
+      )}
     </p>
   );
 }
