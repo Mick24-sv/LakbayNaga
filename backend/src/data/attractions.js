@@ -1,7 +1,7 @@
 export const attractions = [
   {
     "id": "basilica",
-    "name": "Peñafrancia Basilica",
+    "name": "Peñafrancia Basilica Minore",
     "category": "Faith & heritage",
     "area": "Balatas",
     "cost": 0,
