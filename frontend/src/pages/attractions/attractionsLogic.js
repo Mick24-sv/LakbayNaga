@@ -32,7 +32,8 @@ export function formatFee(cost) {
 
 export function useAttractions() {
   const [filters, setFilters] = useState({ q: '', category: '' });
-  const [places, setPlaces] = useState([]);
+  const [catalog, setCatalog] = useState([]);
+  const [requestVersion, setRequestVersion] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -47,7 +48,7 @@ export function useAttractions() {
 
     async function load() {
       try {
-        const query = new URLSearchParams(filters);
+        const query = new URLSearchParams({ q: filters.q });
 
 
         const response = await fetch('/api/attractions?' + query, {
@@ -63,7 +64,7 @@ export function useAttractions() {
         }
 
 
-        setPlaces(data);
+        setCatalog(data);
       } catch {
         if (!controller.signal.aborted) {
           setError('Could not load attractions. Please try again.');
@@ -78,11 +79,16 @@ export function useAttractions() {
 
     load();
     return () => controller.abort();
-  }, [filters]);
+  }, [filters.q, requestVersion]);
+
+  const places = filters.category
+    ? catalog.filter(place => place.category === filters.category)
+    : catalog;
 
 
   return {
     places,
+    catalog,
     filters,
     loading,
     error,
@@ -90,6 +96,6 @@ export function useAttractions() {
       q: q.trim(),
       category
     }),
-    retry: () => setFilters(current => ({ ...current }))
+    retry: () => setRequestVersion(version => version + 1)
   };
 }

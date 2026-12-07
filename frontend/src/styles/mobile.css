@@ -27,8 +27,8 @@
   .site-footer nav a { min-height: 32px; }
 
   .home-container { padding-inline: 20px; }
-  .home-hero h1 { font-size: clamp(30px, 8vw, 40px); letter-spacing: -1px; }
-  .home-hero p { font-size: 15px; line-height: 24px; }
+  .home-hero h1 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.5px; }
+  .home-hero p { font-size: 16px; line-height: 24px; }
   .home-search { flex-wrap: wrap; }
   .home-search input { flex: 1 1 100%; }
   .home-search .home-button { width: 100%; }
@@ -38,12 +38,12 @@
   .home-place-card-photo { width: calc(100% + 32px); margin: -16px -16px 8px; }
 
   .attractions-page { padding: 28px 20px 40px; }
-  .attractions-search { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .attractions-search { grid-template-columns: minmax(0, 1fr); padding: 0; }
   .attractions-search > * { min-width: 0; }
   .attractions-search > .attractions-primary { grid-column: auto; width: 100%; }
   .attractions-grid { grid-template-columns: minmax(0, 1fr); }
-  .attractions-heading h1 { font-size: clamp(30px, 8vw, 36px); line-height: 1.2; }
-  .attractions-results-heading, .attractions-active-filters { align-items: flex-start; flex-wrap: wrap; }
+  .attractions-heading h1 { font-size: 32px; line-height: 40px; }
+  .attractions-results-heading { align-items: flex-start; flex-wrap: wrap; }
 
   .place-details { padding: 24px 16px 32px; }
   .place-title-row { align-items: flex-start; flex-wrap: wrap; gap: 12px; }

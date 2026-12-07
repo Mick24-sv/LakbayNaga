@@ -132,7 +132,8 @@ export default function App() {
       />
     );
   } else if (page === 'explore') {
-    content = <AttractionsPage key={page} />;
+    content = <AttractionsPage key={page} user={user} checkingSession={checkingSession}
+      onNeedLogin={() => { returnAfterLogin.current = page; window.location.hash = 'login'; }} />;
   } else if (page === 'about') {
     content = <AboutPage />;
   } else if (page === 'planner') {
