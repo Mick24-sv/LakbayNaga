@@ -9,6 +9,10 @@ const categories = new Set([
   'Faith & heritage', 'City spaces', 'Culture & history', 'Nature & outdoors', 'Foods'
 ]);
 
+// Food stops do not charge an admission fee; meal spending is represented by
+// the trip's food allowance instead of the attraction's cost field.
+const admissionCost = place => place.category === 'Foods' ? 0 : place.cost;
+
 function number(value, min, max, message, integer = false) {
   if (!['number', 'string'].includes(typeof value) ||
       (typeof value === 'string' && !value.trim())) throw new InputError(message);
@@ -126,7 +130,7 @@ export function planItinerary(input, attractions) {
     const states = new Map([['0:0', { stops: [], cost: 0, minutes: 0 }]]);
     for (const place of pool) {
       const visit = Math.ceil(place.duration * factor);
-      const price = (Math.round(place.cost * 100) + fare * 100) * people;
+        const price = (Math.round(admissionCost(place) * 100) + fare * 100) * people;
       for (const state of [...states.values()]) {
         const cost = state.cost + price;
         const minutes = state.minutes + visit + transfer;
@@ -151,7 +155,7 @@ export function planItinerary(input, attractions) {
     const used = Math.max(0, best.minutes - transfer);
     remainingCents -= best.cost;
     totalMinutes += used;
-    admissionsCents += best.stops.reduce((sum, place) => sum + Math.round(place.cost * 100) * people, 0);
+    admissionsCents += best.stops.reduce((sum, place) => sum + Math.round(admissionCost(place) * 100) * people, 0);
     transportCents += stops.length * fare * people * 100;
     const date = startDate
       ? new Date(Date.parse(startDate + 'T00:00:00Z') + day * 86400000).toISOString().slice(0, 10)
