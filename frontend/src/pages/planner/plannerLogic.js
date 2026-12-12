@@ -5,6 +5,7 @@ export const CATEGORIES = [
   'City spaces',
   'Culture & history',
   'Nature & outdoors',
+  'Foods',
 ];
 
 export const PACE_OPTIONS = [
