@@ -6,7 +6,7 @@ export class InputError extends Error {
 }
 
 const categories = new Set([
-  'Faith & heritage', 'City spaces', 'Culture & history', 'Nature & outdoors'
+  'Faith & heritage', 'City spaces', 'Culture & history', 'Nature & outdoors', 'Foods'
 ]);
 
 function number(value, min, max, message, integer = false) {

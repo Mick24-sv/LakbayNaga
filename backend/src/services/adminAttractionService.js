@@ -2,7 +2,8 @@ const categories = [
   'Faith & heritage',
   'City spaces',
   'Culture & history',
-  'Nature & outdoors'
+  'Nature & outdoors',
+  'Foods'
 ];
 
 
