@@ -8,7 +8,9 @@ const interests = [
   'All places',
   'Faith & heritage',
   'City spaces',
-  'Nature & outdoors'
+  'Culture & history',
+  'Nature & outdoors',
+  'Foods'
 ];
 
 const benefits = [

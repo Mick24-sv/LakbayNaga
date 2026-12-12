@@ -3,6 +3,7 @@ export const adminCategories = [
   'City spaces',
   'Culture & history',
   'Nature & outdoors',
+  'Foods',
 ];
 
 export class AdminRequestError extends Error {
