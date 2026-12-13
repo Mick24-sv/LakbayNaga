@@ -16,14 +16,17 @@
 .trips-empty p { margin: 0 0 18px; color: #66768a; }
 .trips-empty-link { display: inline-block; padding: 10px 16px; border-radius: 6px; background: #2450df; color: white; font-weight: 600; text-decoration: none; }
 .trips-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.trips-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dce4ee; border-radius: 9px; background: #fff; }
+.trips-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dce4ee; border-radius: 9px; background: #fff; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.trips-card:hover { border-color: #9cb5df; box-shadow: 0 8px 24px rgb(26 54 93 / 10%); transform: translateY(-2px); }
+.trips-card-link { position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
+.trips-card-link:focus-visible { outline: 3px solid #76a8ff; outline-offset: -4px; }
 .trips-card-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #eaf0f5; }
 .trips-card-photo--fallback { display: grid; place-items: center; background: linear-gradient(135deg,#e9f3fb,#d4e7ef); color: #315a79; font-size: 22px; font-weight: 700; }
 .trips-card-content { display: flex; flex: 1; flex-direction: column; padding: 20px; }
 .trips-card-content h2 { margin: 0 0 8px; color: #1e2a3c; font-size: 18px; line-height: 25px; }
 .trips-card-content p { margin: 0 0 8px; color: #66768a; font-size: 14px; line-height: 21px; }
 .trips-card-content p.trips-card-expenses { margin: 0; color: #1e2a3c; }
-.trips-card-actions { display: grid; grid-template-columns: minmax(0, 1fr) 56px 78px; align-items: center; gap: 8px; margin-top: auto; padding-top: 20px; }
+.trips-card-actions { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 8px; margin-top: auto; padding-top: 20px; pointer-events: auto; }
 .trips-card-actions button { width: 100%; min-width: 0; min-height: 42px; padding: 0 8px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .trips-open-btn { border: 1px solid #1e2a3c; background: white; color: #1e2a3c; }
 .trips-edit-btn { border: 1px solid #dce4ee; background: #f7f9fc; color: #1e2a3c; }
