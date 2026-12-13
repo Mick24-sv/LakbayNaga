@@ -26,6 +26,7 @@
 .trips-card-actions { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
 .trips-card-actions button { min-height: 42px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .trips-open-btn { flex: 1; border: 1px solid #1e2a3c; background: white; color: #1e2a3c; }
+.trips-edit-btn { min-width: 72px; padding: 0 14px; border: 1px solid #dce4ee; background: #f7f9fc; color: #1e2a3c; }
 .trips-delete-btn { min-width: 92px; padding: 0 16px; border: 0; background: #d92327; color: white; }
 .trips-delete-btn:disabled { opacity: .65; cursor: wait; }
 .trips-card-actions button:hover:not(:disabled) { filter: brightness(.95); }
