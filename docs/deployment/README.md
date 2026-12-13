@@ -56,10 +56,14 @@ Configure the environment in Render:
 | `GOOGLE_CLIENT_ID` | OAuth web client public ID, matching Vercel's frontend ID |
 | `RESEND_API_KEY` | Secret for password-recovery email |
 | `AUTH_EMAIL_FROM` | Verified sender accepted by your email service |
+| `GEOCODER_URL` | Nominatim-compatible geocoding endpoint; may be changed without an app update |
+| `GEOCODER_USER_AGENT` | Identifies LakbayNaga to the geocoding provider |
 
 Render supplies `PORT`; the server listens on `0.0.0.0` and that port. `FRONTEND_URL` must be a public HTTPS origin with no path, credentials, query or fragment. It is the website URL, not the API URL. To resolve the initial URL dependency, reserve/import the Vercel project first and copy its assigned production domain into Render before the backend's first successful startup.
 
 No OAuth Client secret is needed by the current Google ID-token verification implementation. Never add secrets to a `VITE_*` variable.
+
+Attraction locations are looked up by name and Naga area when an itinerary is generated, then saved with the attraction record for reuse. The default OpenStreetMap Nominatim provider is throttled to at most one request per second and cached; keep its [usage policy](https://operations.osmfoundation.org/policies/nominatim/) in mind when deploying. The map credits OpenStreetMap.
 
 After Render is running, `/api/ready` must return HTTP 200 with `{"status":"ok"}`. It returns 503 if the database connection is unavailable. `/api/health` remains the liveness endpoint.
 
