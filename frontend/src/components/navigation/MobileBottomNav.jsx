@@ -6,9 +6,14 @@ const items = [
   { href: '#about', label: 'About', icon: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></> },
 ];
 
-export default function MobileBottomNav({ page, signedIn }) {
+export default function MobileBottomNav({ page, signedIn, isAdmin = false }) {
+  const navigationItems = isAdmin
+    ? items.map(item => item.label === 'About'
+      ? { ...item, href: '#admin', label: 'Dashboard', icon: <><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="5" rx="1" /><rect x="13" y="10" width="8" height="11" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /></> }
+      : item)
+    : items;
   return <nav className="mobile-bottom-nav" aria-label="Quick navigation">
-    {items.map(item => {
+    {navigationItems.map(item => {
       const active = item.href === '#explore'
         ? page === 'explore' || page.startsWith('place/')
         : item.href === '#trips'

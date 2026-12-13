@@ -282,7 +282,7 @@ export default function App() {
         </footer>
       )}
       {(['home', 'explore', 'planner', 'trips', 'profile', 'saved-places', 'about'].includes(page) || page.startsWith('place/')) && (
-        <MobileBottomNav page={page} signedIn={Boolean(user)} />
+        <MobileBottomNav page={page} signedIn={Boolean(user)} isAdmin={user?.role === 'admin'} />
       )}
     </div>
   );
