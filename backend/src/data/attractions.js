@@ -9,8 +9,6 @@ export const attractions = [
     "icon": "✦",
     "color": "blue",
     "description": "Make space for a quiet visit to one of Naga’s recognizable pilgrimage landmarks.",
-    "lat": 13.6369,
-    "lng": 123.1957,
     "published": true,
     "archived": false
   },
@@ -24,8 +22,6 @@ export const attractions = [
     "icon": "⌂",
     "color": "red",
     "description": "Explore the cathedral grounds and the heritage of the city center.",
-    "lat": 13.6256,
-    "lng": 123.1875,
     "published": true,
     "archived": false
   },
@@ -39,8 +35,6 @@ export const attractions = [
     "icon": "◈",
     "color": "yellow",
     "description": "Pause at a central plaza and discover a chapter of local history.",
-    "lat": 13.6218,
-    "lng": 123.1857,
     "published": true,
     "archived": false
   },
@@ -54,8 +48,6 @@ export const attractions = [
     "icon": "◈",
     "color": "yellow",
     "description": "A public square at the heart of downtown Naga.",
-    "lat": 13.6214,
-    "lng": 123.185,
     "published": true,
     "archived": false
   },
@@ -69,8 +61,6 @@ export const attractions = [
     "icon": "▥",
     "color": "green",
     "description": "An indoor stop centered on public service and local civic history.",
-    "lat": 13.6227,
-    "lng": 123.197,
     "published": true,
     "archived": false
   },
@@ -84,8 +74,6 @@ export const attractions = [
     "icon": "♧",
     "color": "green",
     "description": "Take a slower break with greenery and open space.",
-    "lat": 13.652,
-    "lng": 123.211,
     "published": true,
     "archived": false
   },
@@ -99,8 +87,6 @@ export const attractions = [
     "icon": "≈",
     "color": "blue",
     "description": "Set aside a longer visit for a relaxing nature escape in upland Naga.",
-    "lat": 13.669,
-    "lng": 123.299,
     "published": true,
     "archived": false
   }

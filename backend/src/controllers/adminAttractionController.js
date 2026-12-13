@@ -38,7 +38,8 @@ export function createAdminAttractionController(repository) {
       const attraction = await repository.put({
         ...data,
         id: randomUUID(),
-        archived: false
+        archived: false,
+        ...(data.lat != null ? { locationSource: 'manual' } : {})
       });
 
 
@@ -65,13 +66,25 @@ export function createAdminAttractionController(repository) {
         ...req.body
       });
 
+      const coordinatesProvided = data.lat != null && data.lng != null;
+      const nameChanged = data.name !== existing.name;
+      const coordinatesUnchanged = data.lat === existing.lat && data.lng === existing.lng;
+      const locationSource = !coordinatesProvided
+        ? undefined
+        : nameChanged && existing.locationSource !== 'manual'
+          ? undefined
+          : existing.locationSource === 'geocoder' && coordinatesUnchanged
+            ? 'geocoder'
+            : 'manual';
+
 
       const attraction = await repository.put({
         ...existing,
         ...data,
         id: existing.id,
         archived: existing.archived === true,
-        published: existing.archived ? false : data.published
+        published: existing.archived ? false : data.published,
+        locationSource: locationSource || 'unresolved'
       });
 
 

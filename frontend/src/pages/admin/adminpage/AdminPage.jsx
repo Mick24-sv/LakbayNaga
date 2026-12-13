@@ -446,7 +446,7 @@ export default function Admin({ user, checkingSession, onChanged, onLogout, site
                     onPick={point => setEdit(s => ({ ...s, ...point }))}
                   />
                   <p className="small">
-                    Click the map or enter verified coordinates. Seed locations are approximate.
+                    Click the map to set a pin, or leave coordinates blank to look up the attraction by name.
                   </p>
                 </div>
               </div>

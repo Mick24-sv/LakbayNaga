@@ -1,4 +1,5 @@
 import { InputError, planItinerary } from '../services/plannerService.js';
+import { resolveAttractionLocations } from '../services/attractionGeocodingService.js';
 
 export function createSavedItineraryController(attractions, itineraries) {
   function handle(action) {
@@ -26,7 +27,8 @@ export function createSavedItineraryController(attractions, itineraries) {
       throw new InputError('Provide the itinerary settings.');
     }
     // Recompute from current public attractions; never trust supplied stops/totals.
-    const plan = planItinerary(body.settings, await attractions.all());
+    const places = await resolveAttractionLocations(await attractions.all(), attractions);
+    const plan = planItinerary(body.settings, places);
     if (!plan.stops.length) {
       throw new InputError('No attractions fit these settings. Adjust them before saving.');
     }
