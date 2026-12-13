@@ -75,8 +75,8 @@ export async function resolveAttractionLocations(places, repository) {
     try {
       const location = await lookup(place.name, place.area);
       if (!location) {
-        // Do not display an old approximate pin as if the lookup confirmed it.
-        resolved.push({ ...place, lat: null, lng: null });
+        // Keep an existing admin or previously stored pin if lookup is offline.
+        resolved.push(place);
         continue;
       }
       const updated = { ...place, ...location, locationSource: 'geocoder' };
@@ -84,7 +84,7 @@ export async function resolveAttractionLocations(places, repository) {
       resolved.push(updated);
     } catch {
       // Keep itinerary generation available when the geocoder is unavailable.
-      resolved.push({ ...place, lat: null, lng: null });
+      resolved.push(place);
     }
   }
   return resolved;

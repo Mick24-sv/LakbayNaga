@@ -567,10 +567,28 @@ function PlannerMap({ stops, day, transport, distanceKm }) {
     return url;
   }
 
+  function namedStopsMapsUrl() {
+    const namedStops = stops.filter(stop => stop.name).map(stop =>
+      `${stop.name}, ${stop.area || 'Naga City'}, Camarines Sur, Philippines`);
+    if (!namedStops.length) return null;
+    if (namedStops.length === 1) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(namedStops[0])}`;
+    }
+    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(namedStops[0])}` +
+      `&destination=${encodeURIComponent(namedStops.at(-1))}&travelmode=${gmTravelMode}`;
+    const waypoints = namedStops.slice(1, -1).map(encodeURIComponent).join('|');
+    return waypoints ? `${url}&waypoints=${waypoints}` : url;
+  }
+
   if (validStops.length === 0) {
     return (
       <div className="planner-map planner-map-empty">
-        <p>No coordinates available for this day's stops.</p>
+        <p>These stops could not be plotted on the in-page map.</p>
+        {namedStopsMapsUrl() && (
+          <a href={namedStopsMapsUrl()} className="planner-gmaps-btn" target="_blank" rel="noreferrer">
+            Open this day in Google Maps ↗
+          </a>
+        )}
       </div>
     );
   }
