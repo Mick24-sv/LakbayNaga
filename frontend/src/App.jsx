@@ -8,7 +8,7 @@ import HomePage from './pages/home/HomePage.jsx';
 import AttractionsPage from './pages/attractions/AttractionsPage.jsx';
 import AccountPage from './pages/authentication/AccountPage.jsx';
 import AttractionDetailsPage from './pages/attraction-details/AttractionDetailsPage.jsx';
-import AdminPage from './pages/admin/AdminPage.jsx';
+import AdminPage from './pages/admin/adminpage/AdminPage.jsx';
 import TripsPage from './pages/itineraries/TripsPage.jsx';
 import ProfilePage from './pages/profile/ProfilePage.jsx';
 import SavedPlacesPage from './pages/saved-places/SavedPlacesPage.jsx';
@@ -132,7 +132,8 @@ export default function App() {
       />
     );
   } else if (page === 'explore') {
-    content = <AttractionsPage key={page} />;
+    content = <AttractionsPage key={page} user={user} checkingSession={checkingSession}
+      onNeedLogin={() => { returnAfterLogin.current = page; window.location.hash = 'login'; }} />;
   } else if (page === 'about') {
     content = <AboutPage />;
   } else if (page === 'planner') {
@@ -197,14 +198,15 @@ export default function App() {
               Plan a trip
             </a>
 
+            <a href="#about" aria-current={page === 'about' ? 'page' : undefined}>
+              About us
+            </a>
+
             {checkingSession ? (
               <>
                 <span className="site-session-status" role="status">
                   Checking session...
                 </span>
-                <a href="#about" aria-current={page === 'about' ? 'page' : undefined}>
-                  About us
-                </a>
               </>
             ) : user ? (
               <>
@@ -213,10 +215,6 @@ export default function App() {
                   aria-current={page === 'trips' ? 'page' : undefined}
                 >
                   Saved trips
-                </a>
-
-                <a href="#about" aria-current={page === 'about' ? 'page' : undefined}>
-                  About us
                 </a>
 
                 {user.role === 'admin' && (
@@ -234,6 +232,7 @@ export default function App() {
               <>
                 <a
                   href="#login"
+                  className="site-mobile-auth-link"
                   aria-current={page === 'login' ? 'page' : undefined}
                 >
                   Log in
@@ -241,15 +240,12 @@ export default function App() {
 
                 <a
                   href="#register"
-                  className="site-signup-link"
+                  className="site-signup-link site-mobile-auth-link"
                   aria-current={page === 'register' ? 'page' : undefined}
                 >
                   Sign Up
                 </a>
 
-                <a href="#about" aria-current={page === 'about' ? 'page' : undefined}>
-                  About us
-                </a>
               </>
             )}
           </nav>
@@ -286,7 +282,7 @@ export default function App() {
         </footer>
       )}
       {(['home', 'explore', 'planner', 'trips', 'profile', 'saved-places', 'about'].includes(page) || page.startsWith('place/')) && (
-        <MobileBottomNav page={page} signedIn={Boolean(user)} />
+        <MobileBottomNav page={page} signedIn={Boolean(user)} isAdmin={user?.role === 'admin'} />
       )}
     </div>
   );

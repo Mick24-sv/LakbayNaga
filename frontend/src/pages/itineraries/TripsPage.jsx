@@ -118,6 +118,27 @@ export default function TripsPage() {
       // Load the authoritative owned record; the list may be stale.
       const saved = await itineraryRequest('/' + encodeURIComponent(trip.id));
       if (!saved?.id || !saved?.plan?.settings) throw new Error('This saved itinerary could not be opened for editing.');
+      sessionStorage.setItem('lakbaynaga.itinerary.edit', JSON.stringify(saved));
+      window.location.hash = 'planner';
+    } catch (requestError) {
+      setError(requestError instanceof TypeError
+        ? 'Unable to connect. Check your connection and try again.'
+        : requestError.message);
+    } finally {
+      mutationLock.current = false;
+      setOpeningId('');
+    }
+  }
+
+  async function editTrip(trip) {
+    if (mutationLock.current || loading) return;
+    mutationLock.current = true;
+    setOpeningId(trip.id);
+    setError('');
+    setMessage('');
+    try {
+      const saved = await itineraryRequest('/' + encodeURIComponent(trip.id));
+      if (!saved?.id || !saved?.plan?.settings) throw new Error('This saved itinerary could not be opened for editing.');
       setEditError('');
       setEditTarget(saved);
     } catch (requestError) {
@@ -191,6 +212,13 @@ export default function TripsPage() {
                 const photo = stops.map(stop => attractionPhoto(stop.imageUrl)).find(Boolean);
                 return (
                   <li className="trips-card" key={trip.id}>
+                    <a
+                      className="trips-card-link"
+                      href="#planner"
+                      aria-label={`Open ${trip.name} in the itinerary planner`}
+                      aria-disabled={Boolean(pendingDelete || openingId || savingEditId)}
+                      onClick={event => { event.preventDefault(); openTrip(trip); }}
+                    />
                     {photo ? (
                       <img className="trips-card-photo" src={photo} alt={stops.find(stop => attractionPhoto(stop.imageUrl))?.name || 'Attraction in this itinerary'} />
                     ) : (
@@ -202,7 +230,7 @@ export default function TripsPage() {
                       <p>{tripDate(plan)}</p>
                       <p className="trips-card-expenses">Est. expenses {formatPHP(plan.totals?.total)}</p>
                       <div className="trips-card-actions">
-                        <button type="button" className="trips-open-btn" disabled={Boolean(pendingDelete || openingId || savingEditId)} onClick={() => openTrip(trip)}>{openingId === trip.id ? 'Loading…' : 'Edit trip'}</button>
+                        <button type="button" className="trips-edit-btn" disabled={Boolean(pendingDelete || openingId || savingEditId)} onClick={() => editTrip(trip)}>Edit</button>
                         <button type="button" className="trips-delete-btn" disabled={Boolean(pendingDelete || openingId || savingEditId)} onClick={() => { setError(''); setDeleteTarget(trip); }}>
                           {pendingDelete === trip.id ? 'Deleting…' : 'Delete'}
                         </button>

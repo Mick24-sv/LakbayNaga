@@ -5,6 +5,7 @@ export const CATEGORIES = [
   'City spaces',
   'Culture & history',
   'Nature & outdoors',
+  'Foods',
 ];
 
 export const PACE_OPTIONS = [
@@ -141,7 +142,7 @@ function withoutStop(plan, stopId) {
   });
   const stops = days.flatMap(day => day.stops);
   const excludedPlaceIds = [...new Set([...(plan.settings.excludedPlaceIds || []), stopId])];
-  const admissions = stops.reduce((sum, stop) => sum + Math.round(stop.cost * 100) * people, 0) / 100;
+  const admissions = stops.reduce((sum, stop) => sum + (stop.category === 'Foods' ? 0 : Math.round(stop.cost * 100) * people), 0) / 100;
   const transportAllowance = stops.length * fare * people;
   const total = admissions + transportAllowance + plan.totals.food + plan.totals.lodging;
   return {

@@ -9,6 +9,12 @@ test('QA-01: budget components match independent cent calculations across 189 co
     const food = budget >= 10000 ? 12.5 : 0;
     const lodging = budget >= 10000 ? 99.99 : 0;
     const input = { budget, days, people, hours: 6, foodPerPersonDay: food, lodgingPerNight: lodging, transport, startDate: '2028-02-27', excludedPlaceIds: ['qa-5'] };
+    const minimumCents = Math.round(food * 100) * people * days + Math.round(lodging * 100) * (days - 1) + ({ walk: 0, public: 5000, private: 10000 }[transport]) * people;
+    if (Math.floor(budget * 100 + 1e-7) < minimumCents) {
+      assert.throws(() => planItinerary(input, places), InputError);
+      cases++;
+      continue;
+    }
     const plan = planItinerary(input, places);
     const admissionCents = plan.stops.reduce((sum, stop) => sum + Math.round(places.find(p => p.id === stop.id).cost * 100) * people, 0);
     const transportCents = plan.stops.length * ({ walk: 0, public: 5000, private: 10000 }[transport]) * people;

@@ -102,6 +102,15 @@
   line-height: 20px;
 }
 
+.planner-budget-hint {
+  margin: -8px 0 10px;
+}
+
+.planner-budget-breakdown {
+  margin: 2px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .planner-field {
   margin-bottom: 14px;
 }
@@ -580,6 +589,10 @@
   color: #53677b;
   font-size: 11px;
   line-height: 18px;
+}
+
+.planner-time-note {
+  padding-top: 0;
 }
 
 

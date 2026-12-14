@@ -1,8 +1,14 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function AttractionGallery({ photos = [], name = 'Attraction' }) {
   const track = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const photosKey = photos.join('\u0000');
+
+  useEffect(() => {
+    setActiveIndex(0);
+    if (track.current) track.current.scrollLeft = 0;
+  }, [photosKey]);
 
   if (!photos.length) return null;
 
@@ -10,7 +16,7 @@ export default function AttractionGallery({ photos = [], name = 'Attraction' }) 
     const nextIndex = Math.max(0, Math.min(index, photos.length - 1));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     track.current?.scrollTo({
-      left: nextIndex * track.current.clientWidth,
+      left: track.current.children[nextIndex]?.offsetLeft ?? nextIndex * track.current.clientWidth,
       behavior: reducedMotion ? 'auto' : 'smooth'
     });
     setActiveIndex(nextIndex);
@@ -46,7 +52,7 @@ export default function AttractionGallery({ photos = [], name = 'Attraction' }) 
             onClick={() => goTo(activeIndex - 1)}
             disabled={activeIndex === 0}
           >
-            <span aria-hidden="true">&#8592;</span>
+            <span aria-hidden="true">&#8249;</span>
           </button>
           <button
             className="place-gallery-arrow place-gallery-next"
@@ -55,7 +61,7 @@ export default function AttractionGallery({ photos = [], name = 'Attraction' }) 
             onClick={() => goTo(activeIndex + 1)}
             disabled={activeIndex === photos.length - 1}
           >
-            <span aria-hidden="true">&#8594;</span>
+            <span aria-hidden="true">&#8250;</span>
           </button>
           <div className="place-gallery-pagination" aria-label="Choose a photo">
             {photos.map((photo, index) => (

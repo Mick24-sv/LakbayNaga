@@ -18,7 +18,7 @@
 .site-brand small { overflow-wrap: anywhere; }
 .site-brand strong { display: block; font-size: 20px; line-height: 28px; font-weight: 600; }
 .site-brand small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; }
-.site-header nav { display: flex; align-items: center; justify-content: flex-end; gap: 20px; flex-wrap: wrap; min-width: 0; }
+.site-header nav { display: flex; align-items: center; justify-content: flex-end; gap: 20px; flex-wrap: nowrap; min-width: 0; }
 .site-header nav a {
   display: inline-flex;
   align-items: center;
@@ -34,6 +34,7 @@
 }
 .site-header nav a:hover { color: #0075c9; }
 .site-header nav a[aria-current="page"] { border-bottom-color: #4a9fd0; color: #243746; }
+.site-header nav > .account-dropdown { display: flex; align-items: center; flex: 0 0 auto; }
 .site-header nav a.site-signup-link { min-height: 40px; padding: 10px 16px; border: 0; border-radius: 8px; background: #0875cf; color: white; font: inherit; font-size: 12px; line-height: 20px; font-weight: 600; }
 .site-header nav a.site-signup-link:hover { background: #0565b5; color: white; }
 .site-logout {

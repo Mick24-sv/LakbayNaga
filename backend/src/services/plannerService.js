@@ -6,8 +6,12 @@ export class InputError extends Error {
 }
 
 const categories = new Set([
-  'Faith & heritage', 'City spaces', 'Culture & history', 'Nature & outdoors'
+  'Faith & heritage', 'City spaces', 'Culture & history', 'Nature & outdoors', 'Foods'
 ]);
+
+// Food stops do not charge an admission fee; meal spending is represented by
+// the trip's food allowance instead of the attraction's cost field.
+const admissionCost = place => place.category === 'Foods' ? 0 : place.cost;
 
 function number(value, min, max, message, integer = false) {
   if (!['number', 'string'].includes(typeof value) ||
@@ -96,11 +100,14 @@ export function planItinerary(input, attractions) {
   const foodCents = Math.round(foodPerPersonDay * 100) * people * days;
   const lodgingCents = Math.round(lodgingPerNight * 100) * (days - 1);
   const fixedCents = foodCents + lodgingCents;
-  if (fixedCents > budgetCents) {
-    throw new InputError('Food and accommodation allowances exceed the total group budget.');
-  }
   const transfer = { walk: 45, public: 30, private: 20 }[transport];
   const fare = { walk: 0, public: 50, private: 100 }[transport];
+  const minimumBudgetCents = fixedCents + fare * 100 * people;
+  if (budgetCents < minimumBudgetCents) {
+    throw new InputError(
+      `Budget must be at least PHP ${(minimumBudgetCents / 100).toFixed(2)} to cover your allowances and estimated transport for one stop. Admission costs are extra.`
+    );
+  }
   const factor = { relaxed: 1.25, balanced: 1, active: 0.85 }[pace];
   // Incomplete or invalid planning records cannot produce usable estimates.
   let pool = [...new Map(attractions.filter(place =>
@@ -123,7 +130,7 @@ export function planItinerary(input, attractions) {
     const states = new Map([['0:0', { stops: [], cost: 0, minutes: 0 }]]);
     for (const place of pool) {
       const visit = Math.ceil(place.duration * factor);
-      const price = (Math.round(place.cost * 100) + fare * 100) * people;
+        const price = (Math.round(admissionCost(place) * 100) + fare * 100) * people;
       for (const state of [...states.values()]) {
         const cost = state.cost + price;
         const minutes = state.minutes + visit + transfer;
@@ -148,7 +155,7 @@ export function planItinerary(input, attractions) {
     const used = Math.max(0, best.minutes - transfer);
     remainingCents -= best.cost;
     totalMinutes += used;
-    admissionsCents += best.stops.reduce((sum, place) => sum + Math.round(place.cost * 100) * people, 0);
+    admissionsCents += best.stops.reduce((sum, place) => sum + Math.round(admissionCost(place) * 100) * people, 0);
     transportCents += stops.length * fare * people * 100;
     const date = startDate
       ? new Date(Date.parse(startDate + 'T00:00:00Z') + day * 86400000).toISOString().slice(0, 10)

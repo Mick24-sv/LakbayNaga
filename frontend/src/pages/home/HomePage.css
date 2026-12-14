@@ -2,6 +2,7 @@
     width: 100%;
     color: #243746;
     background: #fff;
+    font-family: Inter, Arial, sans-serif;
 }
 
 .home-page,
@@ -18,10 +19,10 @@
 
 .home-container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1440px;
     margin: 0 auto;
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: 80px;
+    padding-right: 80px;
 }
 
 .home-hero {
@@ -64,21 +65,23 @@
     background: #e9b943;
     color: #243746;
     font-size: 12px;
+    line-height: 16px;
     font-weight: 600;
 }
 
 .home-hero h1 {
     max-width: 700px;
     margin: 20px 0;
-    font-size: clamp(32px, 4vw, 52px);
-    line-height: 1.15;
-    letter-spacing: -1.5px;
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 600;
+    letter-spacing: -.5px;
 }
 
 .home-hero p {
     color: #d9e4ee;
     font-size: 16px;
-    line-height: 25px;
+    line-height: 24px;
 }
 
 .home-search {
@@ -102,6 +105,8 @@
     background: #fff;
     color: #243746;
     font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
 }
 
 .home-search input::placeholder {
@@ -118,25 +123,26 @@
     padding: 11px 16px;
     border: 1px solid transparent;
     border-radius: 7px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 20px;
     cursor: pointer;
 }
 
 .home-button {
-    background: #0075c9;
+    border-color: #4a9fd0;
+    background: #243746;
     color: #fff;
 }
 
 .home-button:hover {
-    background: #0064ad;
+    background: #1d2e3a;
 }
 
 .home-secondary-button {
-    border-color: #cce0f0;
+    border-color: #4a9fd0;
     background: #edf5fc;
-    color: #0064ad;
+    color: #243746;
 }
 
 .home-secondary-button:hover {
@@ -144,24 +150,24 @@
 }
 
 .home-content {
-    padding-bottom: 48px;
+    padding-bottom: 24px;
 }
 
 .home-benefits {
     position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 16px;
     margin-top: -28px;
-    margin-bottom: 40px;
+    margin-bottom: 24px;
 }
 
 .home-benefits article {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     min-width: 0;
-    padding: 16px 18px;
+    padding: 20px;
     border: 1px solid #e3e8ef;
     border-radius: 8px;
     background: #fff;
@@ -175,82 +181,127 @@
     width: 32px;
     height: 32px;
     border-radius: 5px;
-    background: #0788ce;
+    background: #4a9fd0;
     color: #fff;
     font-size: 16px;
     font-weight: 700;
 }
 
-.home-benefit-icon-2 { background: #61a64b; }
-.home-benefit-icon-3 { background: #d4464a; }
+.home-benefit-icon-2 { background: #61a64d; }
+.home-benefit-icon-3 { background: #c43f43; }
 
 .home-benefits h2 {
     font-size: 14px;
     line-height: 20px;
+    font-weight: 600;
 }
 
 .home-benefits p {
     margin-top: 3px;
     color: #596b7d;
     font-size: 12px;
-    line-height: 18px;
+    line-height: 16px;
 }
 
 .home-interests {
-    margin-bottom: 36px;
+    margin-bottom: 24px;
 }
 
 .home-interests h2 {
-    font-size: 18px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
 }
 
 .home-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
+    gap: 16px;
+    margin-top: 16px;
 }
 
 .home-chips button {
-    min-height: 44px;
-    padding: 9px 14px;
+    min-height: 40px;
+    padding: 8px 12px;
     border: 1px solid #dce3eb;
     border-radius: 24px;
     background: #fff;
-    color: #344c63;
-    font-size: 12px;
+    color: #243746;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .home-chips button[aria-pressed="true"] {
-    border-color: #0075c9;
-    background: #edf5fc;
-    color: #0064ad;
+    border-color: #4a9fd0;
+    background: #fff;
+    color: #243746;
 }
+
+.home-planner-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 103px;
+    padding: 20px;
+    border-radius: 9px;
+    background: #243746;
+    color: #fff;
+}
+
+.home-planner-cta h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.home-planner-cta p { margin-top: 5px; color: #dce3e8; font-size: 12px; line-height: 16px; }
+.home-planner-cta a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 5px;
+    background: #e9b943;
+    color: #243746;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.home-planner-cta a:hover { background: #f0c95d; }
 
 .home-section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 16px;
 }
 
 .home-kicker {
     color: #0075c9;
     font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
 }
 
 .home-section-heading h2 {
     margin-top: 6px;
-    font-size: 28px;
-    line-height: 36px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
 }
+
+.home-message h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
 
 .home-place-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 16px;
+}
+
+.home-places-section + .home-planner-cta {
+    margin-top: 24px;
 }
 
 .home-place-card {
@@ -364,6 +415,8 @@
 
 @media (max-width: 650px) {
 
+    .home-container { padding-left: 40px; padding-right: 40px; }
+
     .home-benefits,
     .home-place-grid {
         grid-template-columns: 1fr;
@@ -392,9 +445,15 @@
     }
 
     .home-section-heading h2 {
-        font-size: 25px;
-        line-height: 33px;
+        font-size: 24px;
+        line-height: 32px;
     }
+
+    .home-hero h1 { font-size: 32px; line-height: 40px; }
+
+    .home-planner-cta { align-items: stretch; flex-direction: column; gap: 16px; padding: 20px; }
+    .home-planner-cta h2 { font-size: 20px; line-height: 28px; }
+    .home-planner-cta a { width: 100%; }
 
     .home-search .home-button {
         padding-left: 12px;

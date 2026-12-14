@@ -215,8 +215,10 @@ planning assumptions, not live fares or travel-time estimates.
 
 Only published, non-archived attractions with valid numeric fees and durations
 are eligible. Records come through the existing repository (MongoDB when configured).
-No attraction data is embedded in the service. Empty or unaffordable catalogs return
-an empty plan; food/lodging exceeding the budget produce HTTP 400. Client-supplied
+No attraction data is embedded in the service. The budget must cover the configured
+food and lodging allowances plus estimated transport for one stop (PHP 0/50/100 per
+traveler for walk/public/private); admission is extra. Budgets below this minimum
+produce HTTP 400. Empty or unaffordable catalogs return an empty plan. Client-supplied
 stops or totals are ignored. Generation does not save an itinerary.
 
 Implementation:
@@ -358,3 +360,7 @@ Run `node --test backend/test/integration/security.test.js` from the project roo
 ## LNK-QA-01 verification
 
 See [the QA report](docs/qa/LNK-QA-01.md) for verified journeys, bug fixes, screenshots, repeatable commands, and external acceptance checks. Run `npm test` and `npm run build` from the root. `node backend/src/scripts/check-qa-persistence.js` verifies profile/password/session/trip persistence in isolated MongoDB collections and cleans them up. Profile APIs accept only the documented fields; the password route requires the current password.
+
+## Deployment preparation
+
+The release target is Vercel (frontend), Render (Express API), and MongoDB Atlas. See [the deployment guide](docs/deployment/README.md). `frontend/vercel.json` configures the Vercel frontend build and API rewrite. `npm run check:deployment` validates the deployment configuration without publishing. Configure the Render service through its dashboard. Production startup requires MongoDB and a valid HTTPS frontend origin. Remaining team tickets and hosted acceptance checks must be completed before release.

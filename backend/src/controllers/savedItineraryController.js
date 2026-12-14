@@ -1,4 +1,5 @@
 import { InputError, planItinerary } from '../services/plannerService.js';
+import { resolveAttractionLocations } from '../services/attractionGeocodingService.js';
 
 export function createSavedItineraryController(attractions, itineraries) {
   function handle(action) {
@@ -26,7 +27,8 @@ export function createSavedItineraryController(attractions, itineraries) {
       throw new InputError('Provide the itinerary settings.');
     }
     // Recompute from current public attractions; never trust supplied stops/totals.
-    const plan = planItinerary(body.settings, await attractions.all());
+    const places = await resolveAttractionLocations(await attractions.all(), attractions);
+    const plan = planItinerary(body.settings, places);
     if (!plan.stops.length) {
       throw new InputError('No attractions fit these settings. Adjust them before saving.');
     }
@@ -41,7 +43,23 @@ export function createSavedItineraryController(attractions, itineraries) {
     }),
     get: handle(async (req, res) => {
       const row = await itineraries.find(req.params.id, String(req.user._id));
-      return row ? res.json(row) : missing(res);
+      if (!row) return missing(res);
+      const places = await resolveAttractionLocations(await attractions.all(), attractions);
+      const byId = new Map(places.map(place => [place.id, place]));
+      const withCurrentLocation = stop => {
+        const place = byId.get(stop.id);
+        return place && Number.isFinite(place.lat) && Number.isFinite(place.lng)
+          ? { ...stop, lat: place.lat, lng: place.lng }
+          : stop;
+      };
+      const plan = row.plan && {
+        ...row.plan,
+        stops: Array.isArray(row.plan.stops) ? row.plan.stops.map(withCurrentLocation) : row.plan.stops,
+        days: Array.isArray(row.plan.days)
+          ? row.plan.days.map(day => ({ ...day, stops: Array.isArray(day.stops) ? day.stops.map(withCurrentLocation) : day.stops }))
+          : row.plan.days,
+      };
+      return res.json({ ...row, plan });
     }),
     create: handle(async (req, res) => {
       const data = await validatedTrip(req.body);
